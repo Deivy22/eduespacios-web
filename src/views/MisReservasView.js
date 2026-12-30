@@ -28,14 +28,14 @@ export function renderMisReservasView(state, store) {
         <button
           type="button"
           data-reservas-tab="${tab.id}"
-          class="flex-1 py-2 px-3 rounded-xl font-label-md text-label-md transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
+          class="flex-1 py-2 px-3 rounded-xl text-label-md transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
             active
               ? 'bg-white text-ink shadow-xs font-bold'
               : 'text-ink-muted hover:text-ink'
           }"
         >
           <span>${tab.label}</span>
-          <span class="text-[11px] px-1.5 py-0.2 rounded-full tabular-nums ${
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full tabular-nums ${
             active
               ? 'bg-surface-container-high text-ink'
               : 'bg-surface-container text-ink-muted'
@@ -64,8 +64,8 @@ export function renderMisReservasView(state, store) {
       <!-- Cabecera de página -->
       <section class="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h2 class="font-headline-md text-headline-md text-ink tracking-tight">Mis Reservas</h2>
-          <p class="font-body-sm text-body-sm text-ink-muted mt-0.5">
+          <h2 class="text-headline-md text-ink tracking-tight">Mis Reservas</h2>
+          <p class="text-body-sm text-ink-muted mt-0.5">
             Supervisa tus tutorías programadas y puestos de laboratorio activos
           </p>
         </div>
@@ -75,7 +75,7 @@ export function renderMisReservasView(state, store) {
             type="button"
             data-action="reset-demo-data"
             title="Restaurar reservas y cupos de demostración"
-            class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container hover:bg-pastel-melocoton hover:text-pastel-melocoton-ink text-ink-muted font-label-sm transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container hover:bg-pastel-melocoton hover:text-pastel-melocoton-ink text-ink-muted text-label-sm transition-colors cursor-pointer"
           >
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">restart_alt</span>
             <span>Restablecer demo</span>
@@ -90,8 +90,8 @@ export function renderMisReservasView(state, store) {
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">biotech</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-label-sm text-label-sm text-ink-muted">Laboratorios</span>
-            <span class="font-headline-sm text-headline-sm text-ink font-bold tabular-nums">
+            <span class="text-label-sm text-ink-muted">Laboratorios</span>
+            <span class="text-headline-sm text-ink font-bold tabular-nums">
               ${stats.labsActivos} ${stats.labsActivos === 1 ? 'activo' : 'activos'}
             </span>
           </div>
@@ -102,8 +102,8 @@ export function renderMisReservasView(state, store) {
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-label-sm text-label-sm text-ink-muted">Tutorías</span>
-            <span class="font-headline-sm text-headline-sm text-ink font-bold tabular-nums">
+            <span class="text-label-sm text-ink-muted">Tutorías</span>
+            <span class="text-headline-sm text-ink font-bold tabular-nums">
               ${stats.tutsActivas} ${stats.tutsActivas === 1 ? 'asignada' : 'asignadas'}
             </span>
           </div>

@@ -34,7 +34,7 @@ export function renderHeader({ currentRoute, estudiante, stats }) {
     const active = item.route === currentRoute;
     const badge =
       item.route === 'mis-reservas' && stats.totalActivas > 0
-        ? `<span class="ml-1 px-1.5 py-0.2 rounded-full text-[11px] font-bold tabular-nums ${
+        ? `<span class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
             active
               ? 'bg-white/20 text-white'
               : 'bg-pastel-lila text-pastel-lila-ink'
@@ -46,7 +46,7 @@ export function renderHeader({ currentRoute, estudiante, stats }) {
         href="#${item.route}"
         data-nav-route="${item.route}"
         ${active ? 'aria-current="page"' : ''}
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label-md text-label-md transition-all ${
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-label-md transition-all ${
           active
             ? 'bg-ink text-white shadow-xs'
             : 'text-ink-muted hover:text-ink hover:bg-surface-container'
@@ -65,13 +65,13 @@ export function renderHeader({ currentRoute, estudiante, stats }) {
       <a href="#inicio" data-nav-route="inicio" class="flex items-center gap-2.5 group min-w-0">
         ${renderBrandLogo()}
         <div class="flex flex-col min-w-0">
-          <span class="font-label-sm text-[10px] text-ink-muted uppercase tracking-wider leading-none">
+          <span class="text-[10px] font-bold text-ink-muted uppercase tracking-wider leading-none">
             EduEspacios • Campus Digital
           </span>
-          <h1 class="font-headline-sm text-headline-sm text-ink leading-tight truncate md:hidden">
+          <h1 class="text-headline-sm text-ink leading-tight truncate md:hidden">
             ${escapeHtml(currentMeta.headerTitle)}
           </h1>
-          <span class="hidden md:block font-headline-sm text-[16px] text-ink font-bold leading-tight">
+          <span class="hidden md:block text-[16px] text-ink font-bold leading-tight">
             Portal Académico
           </span>
         </div>
@@ -104,10 +104,10 @@ export function renderHeader({ currentRoute, estudiante, stats }) {
           aria-label="Perfil de ${escapeHtml(estudiante.nombreCompleto)}"
           class="flex items-center gap-2 pl-1 pr-1 sm:pr-2.5 py-1 rounded-full hover:bg-surface-container transition-colors"
         >
-          <span class="w-8 h-8 rounded-full bg-pastel-lila border border-pastel-lila-border text-pastel-lila-ink font-label-md font-bold flex items-center justify-center">
+          <span class="w-8 h-8 rounded-full bg-pastel-lila border border-pastel-lila-border text-pastel-lila-ink text-label-md font-bold flex items-center justify-center">
             ${escapeHtml(estudiante.iniciales)}
           </span>
-          <span class="hidden lg:inline font-label-md text-ink font-semibold">
+          <span class="hidden lg:inline text-label-md text-ink">
             ${escapeHtml(estudiante.nombre)}
           </span>
         </button>
@@ -139,7 +139,7 @@ export function renderBottomNav({ currentRoute, stats }) {
         }"
       >
         <span class="material-symbols-outlined text-[22px] ${active ? 'icon-filled' : ''}" aria-hidden="true">${item.icon}</span>
-        <span class="font-label-sm text-label-sm">${item.label}</span>
+        <span class="text-label-sm">${item.label}</span>
         ${countDot}
       </a>
     `;

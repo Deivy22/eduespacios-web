@@ -31,7 +31,7 @@ export function renderLaboratoriosView(state, store) {
           type="button"
           data-lab-id="${escapeHtml(lab.id)}"
           aria-pressed="${active ? 'true' : 'false'}"
-          class="snap-start whitespace-nowrap px-3.5 py-2.5 rounded-xl font-label-md flex items-center gap-1.5 transition-all cursor-pointer ${
+          class="snap-start whitespace-nowrap px-3.5 py-2.5 rounded-xl text-label-md flex items-center gap-1.5 transition-all cursor-pointer ${
             active
               ? 'bg-ink text-white shadow-sm'
               : 'bg-surface-container text-ink hover:bg-surface-container-high'
@@ -67,8 +67,8 @@ export function renderLaboratoriosView(state, store) {
               : 'bg-surface-container-low text-ink-muted hover:bg-surface-container hover:text-ink'
           }"
         >
-          <span class="font-label-sm uppercase ${selected ? 'opacity-85' : 'opacity-75'}">${escapeHtml(dia.corto)}</span>
-          <span class="font-headline-sm text-headline-sm leading-tight tabular-nums">${escapeHtml(dia.numero)}</span>
+          <span class="text-label-sm uppercase ${selected ? 'opacity-85' : 'opacity-75'}">${escapeHtml(dia.corto)}</span>
+          <span class="text-headline-sm leading-tight tabular-nums">${escapeHtml(dia.numero)}</span>
           <span class="w-1.5 h-1.5 rounded-full ${dotColor} mt-1"></span>
         </button>
       `;
@@ -83,7 +83,7 @@ export function renderLaboratoriosView(state, store) {
         type="button"
         data-shift-id="${escapeHtml(turno.id)}"
         aria-pressed="${active ? 'true' : 'false'}"
-        class="flex-1 py-2 text-center font-label-md rounded-lg transition-all cursor-pointer ${
+        class="flex-1 py-2 text-center text-label-md rounded-lg transition-all cursor-pointer ${
           active
             ? 'bg-white text-ink shadow-xs font-bold'
             : 'text-ink-muted hover:text-ink'
@@ -118,7 +118,7 @@ export function renderLaboratoriosView(state, store) {
                     type="button"
                     disabled
                     title="Reservado por ti en esta fecha"
-                    class="h-11 rounded-xl bg-pastel-lila border border-pastel-lila-border text-pastel-lila-ink font-label-sm flex flex-col items-center justify-center cursor-not-allowed tabular-nums"
+                    class="h-11 rounded-xl bg-pastel-lila border border-pastel-lila-border text-pastel-lila-ink text-label-sm flex flex-col items-center justify-center cursor-not-allowed tabular-nums"
                   >
                     <span>${escapeHtml(h.corta)}</span>
                     <span class="text-[9px] uppercase font-bold">Tu reserva</span>
@@ -132,7 +132,7 @@ export function renderLaboratoriosView(state, store) {
                     type="button"
                     disabled
                     title="Horario ocupado"
-                    class="h-11 rounded-xl bg-surface-container-high text-outline font-label-sm flex flex-col items-center justify-center cursor-not-allowed opacity-75 tabular-nums"
+                    class="h-11 rounded-xl bg-surface-container-high text-outline text-label-sm flex flex-col items-center justify-center cursor-not-allowed opacity-75 tabular-nums"
                   >
                     <span class="line-through">${escapeHtml(h.corta)}</span>
                     <span class="text-[10px] uppercase font-semibold">Ocupado</span>
@@ -148,7 +148,7 @@ export function renderLaboratoriosView(state, store) {
                     data-slot-corta="${escapeHtml(h.corta)}"
                     data-slot-rango="${escapeHtml(h.rango)}"
                     aria-pressed="true"
-                    class="h-11 rounded-xl bg-ink text-white font-label-sm flex flex-col items-center justify-center shadow-sm ring-2 ring-secondary transition-all active:scale-95 tabular-nums cursor-pointer"
+                    class="h-11 rounded-xl bg-ink text-white text-label-sm flex flex-col items-center justify-center shadow-sm ring-2 ring-secondary transition-all active:scale-95 tabular-nums cursor-pointer"
                   >
                     <span class="flex items-center gap-0.5">
                       ${escapeHtml(h.corta)}
@@ -166,7 +166,7 @@ export function renderLaboratoriosView(state, store) {
                   data-slot-corta="${escapeHtml(h.corta)}"
                   data-slot-rango="${escapeHtml(h.rango)}"
                   aria-pressed="false"
-                  class="h-11 rounded-xl bg-pastel-menta border border-pastel-menta-border/70 text-pastel-menta-ink hover:bg-[#bbf0da] font-label-sm flex flex-col items-center justify-center transition-all shadow-xs active:scale-95 tabular-nums cursor-pointer"
+                  class="h-11 rounded-xl bg-pastel-menta border border-pastel-menta-border/70 text-pastel-menta-ink hover:bg-[#bbf0da] text-label-sm flex flex-col items-center justify-center transition-all shadow-xs active:scale-95 tabular-nums cursor-pointer"
                 >
                   <span>${escapeHtml(h.corta)}</span>
                   <span class="text-[10px] font-bold">Libre</span>
@@ -184,9 +184,9 @@ export function renderLaboratoriosView(state, store) {
                   <span class="material-symbols-outlined text-[17px] ${hasSelected ? 'text-secondary' : 'text-ink-muted'}" aria-hidden="true">
                     ${escapeHtml(currentLab.iconoPuesto)}
                   </span>
-                  <span class="font-label-lg text-ink truncate">${escapeHtml(est.nombre)}</span>
+                  <span class="text-label-lg text-ink truncate">${escapeHtml(est.nombre)}</span>
                 </div>
-                <span class="font-label-sm text-ink-muted text-right truncate">${escapeHtml(est.specs)}</span>
+                <span class="text-label-sm text-ink-muted text-right truncate">${escapeHtml(est.specs)}</span>
               </div>
               <div class="grid grid-cols-4 gap-1.5">
                 ${slotsHtml}
@@ -219,8 +219,8 @@ export function renderLaboratoriosView(state, store) {
             class="w-4 h-4 rounded accent-primary cursor-pointer"
           />
           <div class="flex items-center justify-between gap-2 w-full min-w-0">
-            <span class="font-body-sm text-ink font-medium truncate">${escapeHtml(eq.nombre)}</span>
-            <span class="shrink-0 font-label-sm uppercase text-[10px] px-1.5 py-0.5 rounded ${badgeClass}">
+            <span class="text-body-sm text-ink font-medium truncate">${escapeHtml(eq.nombre)}</span>
+            <span class="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${badgeClass}">
               ${escapeHtml(eq.badge)}
             </span>
           </div>
@@ -235,12 +235,12 @@ export function renderLaboratoriosView(state, store) {
     <div class="flex flex-col w-full gap-space-md animate-view-in">
       <!-- Contexto del módulo -->
       <section class="flex flex-col gap-1">
-        <div class="flex items-center gap-1.5 text-ink-muted font-label-sm uppercase tracking-wider">
+        <div class="flex items-center gap-1.5 text-ink-muted text-label-sm uppercase tracking-wider">
           <span class="material-symbols-outlined text-[16px] text-pastel-menta-ink" aria-hidden="true">biotech</span>
           <span>Módulos de Experimentación • ${escapeHtml(currentLab.pabellon)}</span>
         </div>
-        <h2 class="font-headline-md text-headline-md text-ink tracking-tight">Reserva de Laboratorios</h2>
-        <p class="font-body-md text-ink-muted">
+        <h2 class="text-headline-md text-ink tracking-tight">Reserva de Laboratorios</h2>
+        <p class="text-body-md text-ink-muted">
           Acceso a estaciones de trabajo de alto rendimiento, instrumental analítico y microscopía digital.
         </p>
       </section>
@@ -248,8 +248,8 @@ export function renderLaboratoriosView(state, store) {
       <!-- Carrusel de laboratorios -->
       <section class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
-          <span class="font-label-md text-ink-muted uppercase tracking-wider">Espacio de investigación</span>
-          <span class="font-label-sm text-secondary flex items-center gap-1">
+          <span class="text-label-md text-ink-muted uppercase tracking-wider">Espacio de investigación</span>
+          <span class="text-label-sm text-secondary flex items-center gap-1">
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">tune</span>
             ${laboratorios.length} disponibles
           </span>
@@ -268,7 +268,7 @@ export function renderLaboratoriosView(state, store) {
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">calendar_today</span>
-                <span class="font-label-lg text-ink">${escapeHtml(currentWeek.mesLabel)}</span>
+                <span class="text-label-lg text-ink">${escapeHtml(currentWeek.mesLabel)}</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <button
@@ -303,7 +303,7 @@ export function renderLaboratoriosView(state, store) {
               ${shiftsHtml}
             </div>
 
-            <div class="flex items-center justify-between flex-wrap gap-2 px-1 text-ink-muted font-label-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 px-1 text-ink-muted text-label-sm">
               <div class="flex items-center gap-3 flex-wrap">
                 <div class="flex items-center gap-1.5">
                   <span class="w-3.5 h-3.5 rounded-full bg-pastel-menta border border-pastel-menta-border flex items-center justify-center">
@@ -329,7 +329,7 @@ export function renderLaboratoriosView(state, store) {
                 type="button"
                 id="btn-toggle-available-labs"
                 aria-pressed="${labBooking.onlyAvailable ? 'true' : 'false'}"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border font-label-sm transition-colors cursor-pointer ${
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-label-sm transition-colors cursor-pointer ${
                   labBooking.onlyAvailable
                     ? 'bg-pastel-menta border-pastel-menta-border text-pastel-menta-ink'
                     : 'bg-white border-ink/10 text-ink-muted hover:text-ink'
@@ -346,9 +346,9 @@ export function renderLaboratoriosView(state, store) {
             <div class="flex items-center justify-between gap-2 pb-1">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="material-symbols-outlined text-[19px] text-pastel-menta-ink shrink-0" aria-hidden="true">grid_view</span>
-                <h3 class="font-headline-sm text-headline-sm text-ink truncate">${escapeHtml(currentLab.tituloMatriz)}</h3>
+                <h3 class="text-headline-sm text-ink truncate">${escapeHtml(currentLab.tituloMatriz)}</h3>
               </div>
-              <span class="shrink-0 font-label-sm text-ink-muted bg-surface-container px-2.5 py-0.5 rounded-full">
+              <span class="shrink-0 text-label-sm text-ink-muted bg-surface-container px-2.5 py-0.5 rounded-full">
                 ${estacionesFiltradas.length} ${estacionesFiltradas.length === 1 ? 'puesto' : 'puestos'}
               </span>
             </div>
@@ -367,8 +367,8 @@ export function renderLaboratoriosView(state, store) {
                 <span class="material-symbols-outlined text-[19px]" aria-hidden="true">bookmark_added</span>
               </div>
               <div>
-                <span class="font-label-sm text-secondary uppercase font-bold tracking-wider">Paso Final</span>
-                <h3 class="font-headline-sm text-headline-sm text-ink leading-tight">Resumen de Reserva</h3>
+                <span class="text-label-sm text-secondary uppercase tracking-wider">Paso Final</span>
+                <h3 class="text-headline-sm text-ink leading-tight">Resumen de Reserva</h3>
               </div>
             </div>
             ${
@@ -381,29 +381,29 @@ export function renderLaboratoriosView(state, store) {
           <!-- Detalles dinámicos -->
           <div class="flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2 bg-surface-container-low px-3 py-2.5 rounded-xl">
-              <div class="flex items-center gap-2 text-ink-muted font-body-sm shrink-0">
+              <div class="flex items-center gap-2 text-ink-muted text-body-sm shrink-0">
                 <span class="material-symbols-outlined text-[18px] text-secondary">domain</span>
                 <span>Laboratorio:</span>
               </div>
-              <span class="font-label-md text-ink text-right truncate">
+              <span class="text-label-md text-ink text-right truncate">
                 ${escapeHtml(currentLab.nombre)}${currentStationObj ? ` • ${escapeHtml(currentStationObj.nombre)}` : ''}
               </span>
             </div>
 
             <div class="flex items-center justify-between gap-2 bg-surface-container-low px-3 py-2.5 rounded-xl">
-              <div class="flex items-center gap-2 text-ink-muted font-body-sm shrink-0">
+              <div class="flex items-center gap-2 text-ink-muted text-body-sm shrink-0">
                 <span class="material-symbols-outlined text-[18px] text-secondary">event</span>
                 <span>Fecha:</span>
               </div>
-              <span class="font-label-md text-ink text-right">${escapeHtml(currentDay.completo)}</span>
+              <span class="text-label-md text-ink text-right">${escapeHtml(currentDay.completo)}</span>
             </div>
 
             <div class="flex items-center justify-between gap-2 bg-surface-container-low px-3 py-2.5 rounded-xl">
-              <div class="flex items-center gap-2 text-ink-muted font-body-sm shrink-0">
+              <div class="flex items-center gap-2 text-ink-muted text-body-sm shrink-0">
                 <span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
                 <span>Horario:</span>
               </div>
-              <span class="font-label-md font-bold text-pastel-menta-ink tabular-nums">
+              <span class="text-label-md font-bold text-pastel-menta-ink tabular-nums">
                 ${escapeHtml(labBooking.slotRango)}
               </span>
             </div>
@@ -411,9 +411,9 @@ export function renderLaboratoriosView(state, store) {
 
           <!-- Motivo académico -->
           <div class="flex flex-col gap-1.5">
-            <label for="lab-practice-reason" class="font-label-md text-ink flex items-center justify-between">
+            <label for="lab-practice-reason" class="text-label-md text-ink flex items-center justify-between">
               <span>Motivo de práctica <span class="text-error">*</span></span>
-              <span class="font-label-sm text-ink-muted">Obligatorio</span>
+              <span class="text-label-sm text-ink-muted">Obligatorio</span>
             </label>
             <div class="relative">
               <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-ink-muted pointer-events-none" aria-hidden="true">edit_note</span>
@@ -423,15 +423,15 @@ export function renderLaboratoriosView(state, store) {
                 required
                 value="${escapeHtml(labBooking.motivo)}"
                 placeholder="Ej. Práctica final de Compiladores o Investigación"
-                class="w-full h-11 pl-10 pr-3 rounded-xl bg-surface-container-low border border-ink/10 text-ink font-body-md placeholder:text-outline focus:bg-white focus:ring-2 focus:ring-ink/20 transition-all"
+                class="w-full h-11 pl-10 pr-3 rounded-xl bg-surface-container-low border border-ink/10 text-ink text-body-md placeholder:text-outline focus:bg-white focus:ring-2 focus:ring-ink/20 transition-all"
               />
             </div>
-            <span id="lab-reason-error" class="hidden font-label-sm text-error"></span>
+            <span id="lab-reason-error" class="hidden text-label-sm text-error"></span>
           </div>
 
           <!-- Equipamiento complementario -->
           <div class="flex flex-col gap-2">
-            <span class="font-label-md text-ink">Equipamiento adicional requerido (sin costo):</span>
+            <span class="text-label-md text-ink">Equipamiento adicional requerido (sin costo):</span>
             <div class="flex flex-col gap-1.5">
               ${equipHtml}
             </div>
@@ -448,7 +448,7 @@ export function renderLaboratoriosView(state, store) {
             type="button"
             id="btn-confirm-lab-booking"
             ${!hasValidSlot ? 'disabled' : ''}
-            class="w-full h-12 rounded-xl font-label-lg flex items-center justify-center gap-2 transition-all ${
+            class="w-full h-12 rounded-xl text-label-lg flex items-center justify-center gap-2 transition-all ${
               hasValidSlot
                 ? 'bg-ink text-white shadow-soft hover:bg-ink-body active:scale-[0.98] cursor-pointer'
                 : 'bg-surface-container text-ink-muted cursor-not-allowed'

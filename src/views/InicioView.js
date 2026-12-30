@@ -35,17 +35,17 @@ export function renderInicioView(state, store) {
       <section class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           ${renderStatusBadge('lila', estudiante.estadoMatricula, { pulse: true, extraClass: 'uppercase tracking-wider' })}
-          <span class="font-label-md text-label-md text-ink-muted flex items-center gap-1.5">
+          <span class="text-label-md text-ink-muted flex items-center gap-1.5">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
             <span>${escapeHtml(estudiante.fechaActualLabel)}</span>
           </span>
         </div>
 
         <div class="mt-1">
-          <h2 class="font-headline-lg text-headline-lg text-ink tracking-tight">
+          <h2 class="text-headline-lg text-ink tracking-tight">
             ¡Hola, ${escapeHtml(estudiante.nombre)}! 👋
           </h2>
-          <p class="font-body-md text-body-md text-ink-muted mt-0.5">
+          <p class="text-body-md text-ink-muted mt-0.5">
             ${escapeHtml(estudiante.semestre)} • ${escapeHtml(estudiante.programa)}
           </p>
         </div>
@@ -83,8 +83,8 @@ export function renderInicioView(state, store) {
       <!-- Tarjetas Bento de Servicios Principales -->
       <section class="flex flex-col gap-space-md">
         <div class="flex items-center justify-between">
-          <h3 class="font-headline-sm text-headline-sm text-ink">Servicios Principales</h3>
-          <span class="font-label-sm text-label-sm text-secondary font-bold tracking-wide uppercase">
+          <h3 class="text-headline-sm text-ink">Servicios Principales</h3>
+          <span class="text-label-sm text-secondary tracking-wide uppercase">
             Rápido acceso
           </span>
         </div>
@@ -118,15 +118,15 @@ export function renderInicioView(state, store) {
       <section class="flex flex-col gap-space-md">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <h3 class="font-headline-sm text-headline-sm text-ink">Próximas Actividades</h3>
-            <span class="min-w-[22px] h-5 px-1.5 rounded-full bg-surface-container-high text-ink font-label-sm tabular-nums flex items-center justify-center">
+            <h3 class="text-headline-sm text-ink">Próximas Actividades</h3>
+            <span class="min-w-[22px] h-5 px-1.5 rounded-full bg-surface-container-high text-ink text-label-sm tabular-nums flex items-center justify-center">
               ${proximas.length}
             </span>
           </div>
           <button
             type="button"
             data-nav-route="mis-reservas"
-            class="font-label-md text-label-md text-secondary font-bold hover:underline cursor-pointer"
+            class="text-label-md text-secondary font-bold hover:underline cursor-pointer"
           >
             Ver todas
           </button>

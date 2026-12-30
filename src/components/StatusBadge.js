@@ -80,7 +80,7 @@ export function renderStatusBadge(variant = 'neutral', label = null, options = {
       : '';
 
   return `
-    <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-label-sm text-label-sm ${style.bg} ${extraClass}">
+    <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-label-sm ${style.bg} ${extraClass}">
       ${indicator}
       <span>${text}</span>
     </span>

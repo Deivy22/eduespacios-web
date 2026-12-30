@@ -39,13 +39,13 @@ export function renderStatCard({
         ${
           showDot
             ? '<span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>'
-            : `<span class="font-label-sm text-label-sm text-ink-muted">${escapeHtml(topLabel)}</span>`
+            : `<span class="text-label-sm text-ink-muted">${escapeHtml(topLabel)}</span>`
         }
       </div>
-      <span class="font-headline-md text-headline-md text-ink font-extrabold leading-none tabular-nums">
+      <span class="text-headline-md text-ink font-extrabold leading-none tabular-nums">
         ${escapeHtml(value)}${unit ? `<span class="text-sm font-semibold text-ink-muted ml-0.5">${escapeHtml(unit)}</span>` : ''}
       </span>
-      <span class="font-label-sm text-label-sm text-ink-muted mt-1.5">${escapeHtml(subtitle)}</span>
+      <span class="text-label-sm text-ink-muted mt-1.5">${escapeHtml(subtitle)}</span>
     </${tag}>
   `;
 }
@@ -87,16 +87,16 @@ export function renderBentoServiceCard({
           <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-xs">
             <span class="material-symbols-outlined ${iconColor} text-[24px]" aria-hidden="true">${escapeHtml(icon)}</span>
           </div>
-          <span class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-white/95 ${badgeColor} font-bold shadow-xs">
+          <span class="px-3 py-1 rounded-full text-label-sm bg-white/95 ${badgeColor} shadow-xs">
             ${escapeHtml(badgeText)}
           </span>
         </div>
 
         <div class="mt-0.5">
-          <h4 class="font-headline-sm text-headline-sm font-bold text-ink">
+          <h4 class="text-headline-sm font-bold text-ink">
             ${escapeHtml(title)}
           </h4>
-          <p class="font-body-md text-body-md ${descColor} mt-1 max-w-[90%]">
+          <p class="text-body-md ${descColor} mt-1 max-w-[90%]">
             ${escapeHtml(description)}
           </p>
         </div>
@@ -106,7 +106,7 @@ export function renderBentoServiceCard({
         <button
           type="button"
           data-nav-route="${escapeHtml(targetRoute)}"
-          class="w-full h-11 px-4 rounded-xl bg-ink text-white font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm hover:bg-ink-body active:scale-[0.99] transition-all cursor-pointer"
+          class="w-full h-11 px-4 rounded-xl bg-ink text-white text-label-lg flex items-center justify-center gap-2 shadow-sm hover:bg-ink-body active:scale-[0.99] transition-all cursor-pointer"
         >
           <span>${escapeHtml(ctaLabel)}</span>
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
@@ -122,7 +122,7 @@ export function renderBentoServiceCard({
 export function renderActivityCard(reserva) {
   const isTutoria = reserva.categoria === 'tutoria';
   const avatarBlock = reserva.iniciales
-    ? `<div class="w-10 h-10 rounded-full bg-pastel-lila border border-pastel-lila-border/70 text-pastel-lila-ink flex items-center justify-center shrink-0 font-bold font-label-md">
+    ? `<div class="w-10 h-10 rounded-full bg-pastel-lila border border-pastel-lila-border/70 text-pastel-lila-ink flex items-center justify-center shrink-0 text-label-md font-bold">
          ${escapeHtml(reserva.iniciales)}
        </div>`
     : `<div class="w-10 h-10 rounded-full bg-pastel-cielo border border-pastel-cielo-border/70 text-pastel-cielo-ink flex items-center justify-center shrink-0">
@@ -137,13 +137,13 @@ export function renderActivityCard(reserva) {
         <div class="flex items-center gap-2.5 min-w-0">
           ${avatarBlock}
           <div class="min-w-0 flex flex-col">
-            <span class="font-label-sm text-label-sm uppercase font-bold tracking-wider ${
+            <span class="text-label-sm uppercase tracking-wider ${
               isTutoria ? 'text-pastel-lila-ink' : 'text-pastel-menta-ink'
             }">
               ${isTutoria ? 'Tutoría' : 'Laboratorio'}
             </span>
-            <h4 class="font-label-lg text-label-lg text-ink truncate">${escapeHtml(reserva.titulo)}</h4>
-            <p class="font-body-sm text-body-sm text-ink-muted truncate">${escapeHtml(reserva.subtitulo)}</p>
+            <h4 class="text-label-lg text-ink truncate">${escapeHtml(reserva.titulo)}</h4>
+            <p class="text-body-sm text-ink-muted truncate">${escapeHtml(reserva.subtitulo)}</p>
           </div>
         </div>
         ${renderStatusBadge(reserva.estado, badgeLabel)}
@@ -151,11 +151,11 @@ export function renderActivityCard(reserva) {
 
       <div class="flex items-center justify-between gap-2 bg-surface-container-low p-2.5 rounded-xl">
         <div class="flex flex-col min-w-0">
-          <span class="font-label-sm text-label-sm text-ink font-semibold flex items-center gap-1.5 tabular-nums">
+          <span class="text-label-sm text-ink flex items-center gap-1.5 tabular-nums">
             <span class="material-symbols-outlined text-[15px] text-secondary shrink-0" aria-hidden="true">${escapeHtml(reserva.iconoHorario)}</span>
             <span class="truncate">${escapeHtml(reserva.horario)}</span>
           </span>
-          <span class="font-body-sm text-body-sm text-ink-muted flex items-center gap-1.5 mt-0.5">
+          <span class="text-body-sm text-ink-muted flex items-center gap-1.5 mt-0.5">
             <span class="material-symbols-outlined text-[15px] text-outline shrink-0" aria-hidden="true">location_on</span>
             <span class="truncate">${escapeHtml(reserva.ubicacionCorta)}</span>
           </span>
@@ -165,7 +165,7 @@ export function renderActivityCard(reserva) {
           type="button"
           data-action="open-qr-pass"
           data-reserva-id="${escapeHtml(reserva.id)}"
-          class="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-ink/10 text-ink font-label-md text-label-md shadow-xs hover:bg-surface-container active:scale-95 transition-all flex items-center gap-1"
+          class="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-ink/10 text-ink text-label-md shadow-xs hover:bg-surface-container active:scale-95 transition-all flex items-center gap-1"
         >
           <span>${escapeHtml(reserva.accionInicioLabel)}</span>
           <span class="material-symbols-outlined text-[15px]" aria-hidden="true">${escapeHtml(reserva.accionInicioIcono)}</span>
@@ -195,7 +195,7 @@ export function renderTutoriaCard(tutoria, selectedFranja = null) {
             type="button"
             disabled
             title="Franja ya reservada por ti"
-            class="px-2.5 py-1.5 rounded-lg bg-pastel-lila/50 border border-pastel-lila-border/60 text-pastel-lila-ink/70 font-label-sm tabular-nums line-through cursor-not-allowed"
+            class="px-2.5 py-1.5 rounded-lg bg-pastel-lila/50 border border-pastel-lila-border/60 text-pastel-lila-ink/70 text-label-sm tabular-nums line-through cursor-not-allowed"
           >
             ${escapeHtml(franja)}
           </button>
@@ -209,10 +209,10 @@ export function renderTutoriaCard(tutoria, selectedFranja = null) {
           data-tutoria-id="${escapeHtml(tutoria.id)}"
           data-franja="${escapeHtml(franja)}"
           aria-pressed="${isSelected ? 'true' : 'false'}"
-          class="px-2.5 py-1.5 rounded-lg font-label-sm tabular-nums transition-all cursor-pointer ${
+          class="px-2.5 py-1.5 rounded-lg text-label-sm tabular-nums transition-all cursor-pointer ${
             isSelected
               ? 'bg-ink text-white shadow-xs ring-2 ring-secondary/40'
-              : 'bg-white border border-ink/12 text-ink hover:bg-pastel-menta hover:border-pastel-menta-border hover:text-pastel-menta-ink'
+              : 'bg-white border border-ink/10 text-ink hover:bg-pastel-menta hover:border-pastel-menta-border hover:text-pastel-menta-ink'
           }"
         >
           ${escapeHtml(franja)}
@@ -225,17 +225,17 @@ export function renderTutoriaCard(tutoria, selectedFranja = null) {
     <article class="card-elevated rounded-2xl p-space-md flex flex-col justify-between gap-3.5 transition-all">
       <div class="flex items-start justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="relative w-12 h-12 rounded-xl ${avatarClass} flex items-center justify-center font-headline-sm text-headline-sm shrink-0">
+          <div class="relative w-12 h-12 rounded-xl ${avatarClass} flex items-center justify-center text-headline-sm shrink-0">
             ${escapeHtml(tutoria.iniciales)}
             <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white flex items-center justify-center shadow-xs">
               <span class="w-2.5 h-2.5 rounded-full ${sinCupos ? 'bg-outline' : 'bg-pastel-menta-dot'}"></span>
             </span>
           </div>
           <div class="flex flex-col min-w-0">
-            <h3 class="font-headline-sm text-headline-sm text-ink leading-snug truncate">
+            <h3 class="text-headline-sm text-ink leading-snug truncate">
               ${escapeHtml(tutoria.asignatura)}
             </h3>
-            <p class="font-body-sm text-body-sm text-ink-body font-medium truncate">
+            <p class="text-body-sm text-ink-body font-medium truncate">
               ${escapeHtml(tutoria.docente)}
               <span class="text-ink-muted font-normal">• ${escapeHtml(tutoria.especialidad)}</span>
             </p>
@@ -249,22 +249,22 @@ export function renderTutoriaCard(tutoria, selectedFranja = null) {
         <div class="flex items-center gap-2 min-w-0">
           <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">calendar_today</span>
           <div class="flex flex-col min-w-0">
-            <span class="font-label-sm text-[10px] text-ink-muted uppercase tracking-wider leading-tight">Horario</span>
-            <span class="font-label-md text-label-md font-semibold tabular-nums truncate">${escapeHtml(tutoria.horarioCorto)}</span>
+            <span class="text-[10px] font-bold text-ink-muted uppercase tracking-wider leading-tight">Horario</span>
+            <span class="text-label-md tabular-nums truncate">${escapeHtml(tutoria.horarioCorto)}</span>
           </div>
         </div>
         <div class="flex items-center gap-2 min-w-0">
           <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">${escapeHtml(tutoria.modalidadIcono)}</span>
           <div class="flex flex-col min-w-0">
-            <span class="font-label-sm text-[10px] text-ink-muted uppercase tracking-wider leading-tight">Modalidad</span>
-            <span class="font-label-md text-label-md font-semibold truncate">${escapeHtml(tutoria.modalidadTexto)}</span>
+            <span class="text-[10px] font-bold text-ink-muted uppercase tracking-wider leading-tight">Modalidad</span>
+            <span class="text-label-md truncate">${escapeHtml(tutoria.modalidadTexto)}</span>
           </div>
         </div>
       </div>
 
       <!-- Franjas seleccionables de 30 minutos -->
       <div class="flex flex-col gap-1.5">
-        <span class="font-label-sm text-[10px] text-ink-muted uppercase tracking-wider">
+        <span class="text-[10px] font-bold text-ink-muted uppercase tracking-wider">
           Elige horario (30 min) para precargar solicitud:
         </span>
         <div class="flex flex-wrap gap-1.5">
@@ -274,7 +274,7 @@ export function renderTutoriaCard(tutoria, selectedFranja = null) {
 
       <!-- Pie de tarjeta con duración y acción -->
       <div class="flex items-center justify-between gap-2 pt-0.5 border-t border-surface-container">
-        <div class="flex items-center gap-1.5 text-ink-muted font-body-sm text-[12px]">
+        <div class="flex items-center gap-1.5 text-ink-muted text-[12px]">
           <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">${escapeHtml(tutoria.iconoDuracion)}</span>
           <span>${escapeHtml(tutoria.etiquetaDuracion)}</span>
         </div>
@@ -284,7 +284,7 @@ export function renderTutoriaCard(tutoria, selectedFranja = null) {
           data-action="open-tutoria-modal"
           data-tutoria-id="${escapeHtml(tutoria.id)}"
           ${sinCupos ? 'disabled' : ''}
-          class="px-4 h-10 rounded-xl font-label-md text-label-md inline-flex items-center gap-1.5 transition-all ${
+          class="px-4 h-10 rounded-xl text-label-md inline-flex items-center gap-1.5 transition-all ${
             sinCupos
               ? 'bg-surface-container text-ink-muted cursor-not-allowed'
               : 'bg-ink text-white hover:bg-ink-body active:scale-95 shadow-xs cursor-pointer'
@@ -325,11 +325,11 @@ export function renderReservationCard(reserva) {
             <span class="material-symbols-outlined text-[23px]" aria-hidden="true">${escapeHtml(reserva.icono)}</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-label-sm text-label-sm ${iconPalette.label} uppercase tracking-wide">
+            <span class="text-label-sm ${iconPalette.label} uppercase tracking-wide">
               ${escapeHtml(reserva.etiquetaCategoria)}
             </span>
-            <h3 class="font-label-lg text-label-lg text-ink truncate">${escapeHtml(reserva.titulo)}</h3>
-            <p class="font-body-sm text-body-sm text-ink-muted truncate">${escapeHtml(reserva.subtitulo)}</p>
+            <h3 class="text-label-lg text-ink truncate">${escapeHtml(reserva.titulo)}</h3>
+            <p class="text-body-sm text-ink-muted truncate">${escapeHtml(reserva.subtitulo)}</p>
           </div>
         </div>
         ${renderStatusBadge(reserva.estado)}
@@ -339,9 +339,9 @@ export function renderReservationCard(reserva) {
       <div class="flex items-center justify-between gap-2 py-2 px-3 bg-surface-container-low rounded-xl text-ink-body">
         <div class="flex items-center gap-2 min-w-0">
           <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">${escapeHtml(reserva.iconoHorario)}</span>
-          <span class="font-label-md text-label-md font-semibold text-ink tabular-nums truncate">${escapeHtml(reserva.horario)}</span>
+          <span class="text-label-md text-ink tabular-nums truncate">${escapeHtml(reserva.horario)}</span>
         </div>
-        <span class="font-label-sm text-label-sm text-ink-muted font-mono tracking-wider shrink-0">
+        <span class="text-label-sm text-ink-muted font-mono tracking-wider shrink-0">
           ${escapeHtml(reserva.codigo)}
         </span>
       </div>
@@ -352,7 +352,7 @@ export function renderReservationCard(reserva) {
           type="button"
           data-action="open-qr-pass"
           data-reserva-id="${escapeHtml(reserva.id)}"
-          class="flex-1 h-10 px-3 rounded-xl bg-ink text-white font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] hover:bg-ink-body shadow-xs cursor-pointer"
+          class="flex-1 h-10 px-3 rounded-xl bg-ink text-white text-label-md flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] hover:bg-ink-body shadow-xs cursor-pointer"
         >
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${escapeHtml(reserva.accionPrincipalIcono)}</span>
           <span>${escapeHtml(reserva.accionPrincipalLabel)}</span>
@@ -365,7 +365,7 @@ export function renderReservationCard(reserva) {
                 data-action="remove-cancelled-reserva"
                 data-reserva-id="${escapeHtml(reserva.id)}"
                 title="Retirar reserva cancelada de la lista"
-                class="h-10 px-3 rounded-xl bg-surface-container text-ink-muted hover:bg-error-container hover:text-on-error-container font-label-md text-label-md flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                class="h-10 px-3 rounded-xl bg-surface-container text-ink-muted hover:bg-error-container hover:text-on-error-container text-label-md flex items-center justify-center gap-1 transition-colors cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
                 <span>Retirar</span>
@@ -374,7 +374,7 @@ export function renderReservationCard(reserva) {
                 type="button"
                 data-action="prompt-cancel-reserva"
                 data-reserva-id="${escapeHtml(reserva.id)}"
-                class="h-10 px-3 rounded-xl bg-transparent border border-pastel-melocoton-border/80 text-pastel-melocoton-ink hover:bg-pastel-melocoton font-label-md text-label-md flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                class="h-10 px-3 rounded-xl bg-transparent border border-pastel-melocoton-border/80 text-pastel-melocoton-ink hover:bg-pastel-melocoton text-label-md flex items-center justify-center gap-1 transition-colors cursor-pointer"
               >
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
                 <span>Cancelar</span>
@@ -394,14 +394,14 @@ export function renderEmptyState({ icon = 'search_off', title, description, acti
       <div class="w-14 h-14 rounded-full bg-pastel-lila border border-pastel-lila-border/70 flex items-center justify-center text-pastel-lila-ink mb-3">
         <span class="material-symbols-outlined text-[28px]" aria-hidden="true">${escapeHtml(icon)}</span>
       </div>
-      <h4 class="font-headline-sm text-headline-sm text-ink mb-1">${escapeHtml(title)}</h4>
-      <p class="font-body-md text-body-md text-ink-muted max-w-sm mb-4">${escapeHtml(description)}</p>
+      <h4 class="text-headline-sm text-ink mb-1">${escapeHtml(title)}</h4>
+      <p class="text-body-md text-ink-muted max-w-sm mb-4">${escapeHtml(description)}</p>
       ${
         actionLabel
           ? `<button
               type="button"
               data-action="${escapeHtml(actionName)}"
-              class="px-4 h-10 rounded-xl bg-ink text-white font-label-md text-label-md hover:bg-ink-body transition-colors shadow-xs cursor-pointer"
+              class="px-4 h-10 rounded-xl bg-ink text-white text-label-md hover:bg-ink-body transition-colors shadow-xs cursor-pointer"
             >
               ${escapeHtml(actionLabel)}
             </button>`
@@ -426,8 +426,8 @@ export function renderTipBanner({ icon = 'lightbulb', title = '', textHtml, vari
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${escapeHtml(icon)}</span>
       </div>
       <div class="flex flex-col gap-0.5 min-w-0">
-        ${title ? `<span class="font-label-md text-label-md text-ink font-bold">${escapeHtml(title)}</span>` : ''}
-        <p class="font-body-sm text-body-sm text-ink-muted leading-relaxed">${textHtml}</p>
+        ${title ? `<span class="text-label-md text-ink font-bold">${escapeHtml(title)}</span>` : ''}
+        <p class="text-body-sm text-ink-muted leading-relaxed">${textHtml}</p>
       </div>
     </section>
   `;

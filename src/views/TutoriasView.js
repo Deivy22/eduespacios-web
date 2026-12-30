@@ -40,7 +40,7 @@ export function renderTutoriasView(state, store) {
       <button
         type="button"
         data-subject-filter="${escapeHtml(sub.id)}"
-        class="shrink-0 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all cursor-pointer ${
+        class="shrink-0 px-3.5 py-2 rounded-full text-label-md transition-all cursor-pointer ${
           active
             ? 'bg-ink text-white shadow-xs'
             : 'bg-surface-container-low text-ink-muted hover:bg-surface-container hover:text-ink'
@@ -72,10 +72,10 @@ export function renderTutoriasView(state, store) {
         <div class="self-start">
           ${renderStatusBadge('lila', 'Acompañamiento Docente', { icon: 'auto_stories' })}
         </div>
-        <h2 class="font-headline-md text-headline-md text-ink tracking-tight mt-0.5">
+        <h2 class="text-headline-md text-ink tracking-tight mt-0.5">
           Tutorías Académicas
         </h2>
-        <p class="font-body-md text-body-md text-ink-muted">
+        <p class="text-body-md text-ink-muted">
           Agenda sesiones personalizadas o grupales para resolver dudas clave con tus docentes.
         </p>
       </section>
@@ -90,7 +90,7 @@ export function renderTutoriasView(state, store) {
             type="search"
             value="${escapeHtml(tutoriasFilters.search)}"
             placeholder="Buscar por asignatura, tema o docente..."
-            class="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-ink/10 text-ink font-body-md placeholder:text-outline shadow-xs focus:ring-2 focus:ring-secondary/30 transition-all"
+            class="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-ink/10 text-ink text-body-md placeholder:text-outline shadow-xs focus:ring-2 focus:ring-secondary/30 transition-all"
           />
         </div>
 
@@ -103,10 +103,10 @@ export function renderTutoriasView(state, store) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div class="relative bg-white border border-ink/10 rounded-xl shadow-xs px-3.5 py-2 flex items-center justify-between">
             <div class="flex flex-col min-w-0 w-full">
-              <label for="tutorias-time-filter" class="font-label-sm text-[10px] text-ink-muted uppercase tracking-wider">Turno</label>
+              <label for="tutorias-time-filter" class="text-[10px] font-bold text-ink-muted uppercase tracking-wider">Turno</label>
               <select
                 id="tutorias-time-filter"
-                class="w-full bg-transparent font-label-md text-ink focus:outline-none cursor-pointer pr-6 appearance-none"
+                class="w-full bg-transparent text-label-md text-ink focus:outline-none cursor-pointer pr-6 appearance-none"
               >
                 ${turnoOptionsHtml}
               </select>
@@ -116,10 +116,10 @@ export function renderTutoriasView(state, store) {
 
           <div class="relative bg-white border border-ink/10 rounded-xl shadow-xs px-3.5 py-2 flex items-center justify-between">
             <div class="flex flex-col min-w-0 w-full">
-              <label for="tutorias-docent-filter" class="font-label-sm text-[10px] text-ink-muted uppercase tracking-wider">Docente</label>
+              <label for="tutorias-docent-filter" class="text-[10px] font-bold text-ink-muted uppercase tracking-wider">Docente</label>
               <select
                 id="tutorias-docent-filter"
-                class="w-full bg-transparent font-label-md text-ink focus:outline-none cursor-pointer pr-6 appearance-none truncate"
+                class="w-full bg-transparent text-label-md text-ink focus:outline-none cursor-pointer pr-6 appearance-none truncate"
               >
                 ${docenteOptionsHtml}
               </select>
@@ -131,7 +131,7 @@ export function renderTutoriasView(state, store) {
 
       <!-- Contador dinámico -->
       <div class="flex items-center justify-between gap-2 px-0.5">
-        <span id="tutorias-results-count" class="font-label-md text-label-md text-ink-muted">
+        <span id="tutorias-results-count" class="text-label-md text-ink-muted">
           ${escapeHtml(countText)}
         </span>
         ${renderStatusBadge('lila', 'Actualizado hoy', { pulse: true })}

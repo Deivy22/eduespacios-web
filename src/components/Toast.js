@@ -44,12 +44,12 @@ export function showToast(
           <span class="material-symbols-outlined text-[19px] icon-filled" aria-hidden="true">${escapeHtml(icon)}</span>
         </div>
         <div class="flex flex-col min-w-0">
-          <span class="font-label-md text-label-md font-semibold text-white leading-tight truncate">
+          <span class="text-label-md text-white leading-tight truncate">
             ${escapeHtml(message)}
           </span>
           ${
             subtitle
-              ? `<span class="font-body-sm text-[12px] text-inverse-on-surface/85 leading-snug mt-0.5">${escapeHtml(subtitle)}</span>`
+              ? `<span class="text-[12px] text-inverse-on-surface/85 leading-snug mt-0.5">${escapeHtml(subtitle)}</span>`
               : ''
           }
         </div>
